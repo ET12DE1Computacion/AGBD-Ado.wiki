@@ -1,6 +1,6 @@
 **et12.edu.ar.Ado**
 
-* AdoAGBD
+* [[AdoAGBD|AdoAGBD]]
 * FactoryAdoAGBD
 
 **et12.edu.ar.Mapeadores**
