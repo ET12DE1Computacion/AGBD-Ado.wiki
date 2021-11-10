@@ -8,4 +8,4 @@
 **et12.edu.ar.Mapeadores**
 
 * [[BuilderParametro|BuilderParametro]]
-* Mapeador&lt;T&gt;
+* [[Mapeador&#60;T&#62;|Mapeador]]
