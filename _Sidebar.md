@@ -7,5 +7,5 @@
 
 **et12.edu.ar.Mapeadores**
 
-* BuilderParametro
+* [[BuilderParametro|BuilderParametro]]
 * Mapeador&lt;T&gt;
