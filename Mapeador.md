@@ -10,8 +10,22 @@ Clase que contiene la lógica para convertir filas (`DataRow`) a instancias del 
 
 ## Propiedades
 
-* `BP`: Instancia de `BuilderParametro` del mapeador.
-* `Tabla`: `string` que representa el nombre de la tabla asociada al Mapeador.
+- `BP`: Instancia de `BuilderParametro` del mapeador.
+- `Tabla`: `string` que representa el nombre de la tabla asociada al Mapeador.
+- `AdoAGBD`: Propiedad de lecto/escritura de acceso al ADO de la cátedra.
+- `Comando`: Propiedad de lectura que representa el `MySQLCommand` del mapeador.
+- `TuplaAtributos`: Propiedad string de lecto/escritura que representa la tupla de atributos asociada al mapeador con el formato _(atr1, atr2, ... , atrN)_.
+
+## Constructor
+
+- `Mapeador(AdoAGBD)`: Constructor que recibe el Ado de la cátedra necesario para trabajar.
 
 ## Métodos
 
+- `SetComandoSP(string nombre)` : Método para setear el nombre del Comando del mapeador. Saca los elementos de la lista de parámetros.
+- `EjecutarComandoCon(string nombre, Action<T> preEjecucion, T elemento)`: Método para asignar a comando, en base a una acción de seteo. Recibe como parametros: el nombre del SP, un método que en base a un elemento T va a configurar el comando previo a la ejecución y el elemento T con el cual se va a trabajar.
+- `EjecutarComandoCon(string nombre, Action<T> preEjecucion, Action<T> postEjecucion,T elemento)`: Método para asignar a comando, en base a una acción de seteo previa a la ejecución y otra acción de seteo luego de la ejecución. Recibe como parametros: el nombre del SP, un método que en base a un elemento T va a configurar el comando previo a la ejecución, otro método en base a T a ejecutar luego de la ejecución y el elemento T con el cual se va a trabajar.
+- `abstract T ObjetoDesdeFila(DataRow fila)`: Método abstracto que en base a una fila, devuelve una instancia de T. Debe ser implementando por el alumno.
+- `List<T> ColeccionDesdeTabla(DataTable tabla)`: Método que en base a T y a la definición del método `T ObjetoDesdeFila(DataRow fila)`, mapea la tabla a una colección. Recibe como parámetro la tabla con las filas de la entidad T.
+- `List<T> ColeccionDesdeTabla()`: Método para traer una tabla en base al nombre de la misma.
+- `MySqlParameter GetParametro(string nombre)`: Método para obtener un parámetro del mapeador en base a su nombre.
