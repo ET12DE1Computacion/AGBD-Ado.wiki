@@ -21,3 +21,5 @@ namespace Supermercado.Core.Ado
     }
 }
 ```
+
+<p align="right">[[>> Preparando tu proyecto con interfaz en tu modelo|Preparando-tu-proyecto-con-interfaz-en-tu-modelo]]</p>
