@@ -1,1 +1,21 @@
 # Agregando la dependencia en tu proyecto
+
+Ya con nuestro modelo exponiendo una interfaz para persistir, deberíamos:
+
+## 1) Crear otro proyecto donde vamos a importar esta Biblioteca
+
+La idea es que agregues otro proyecto de Biblioteca de Clases que tenga como objetivo implementar la Interfaz que definiste, usando la package de la cátedra. Para eso vamos a posicionarnos con la terminal en el directorio raíz y crear una nueva Biblioteca de Clases.
+```bash
+dotnet new classlib -o Proyecto.AdoMySQL
+```
+Donde dice _Proyecto_ no te olvides de colocar el nombre de tu proyecto (se supone que también deberías tener el tuyo con el formato _Proyecto.Core_).
+
+## 2) Agregando dependencia
+
+Ya con nuestro proyecto _Proyecto.AdoMySQL_ creado, nos posicionamos con la terminal dentro de él y tipeamos:
+```bash
+dotnet add package et12.edu.ar.AGBD-Ado --version 0.10.0-aplha
+```
+Y listo, ya tenes tu proyecto configurado y con referencia hacia el package de la cátedra.
+
+- Si ya tenes todo configurado, podes seguir con la sección [[Implementando los mapeadores|Implementando-las-Mapeadores]]
