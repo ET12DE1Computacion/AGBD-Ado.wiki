@@ -22,4 +22,4 @@ namespace Supermercado.Core.Ado
 }
 ```
 
-<p align="right">[[>> Preparando tu proyecto con interfaz en tu modelo|Preparando-tu-proyecto-con-interfaz-en-tu-modelo]]</p>
+<p align="right">[[>> Agregando la dependencia en tu proyecto|Agregando-la-dependencia-en-tu-proyecto]]</p>
