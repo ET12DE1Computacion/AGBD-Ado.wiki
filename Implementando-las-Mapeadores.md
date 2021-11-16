@@ -154,4 +154,4 @@ Este método `AltaRubro(Rubro rubro)` simplemente es un _pasamanos_ para invocar
 ***
 
 - Podes repasar como [[Agregar la dependencia en tu proyecto|Agregando-la-dependencia-en-tu-proyecto]].
-- Ó si ya desarrollaste tu mapeador podes seguir con [[Instanciando AdoAGBD|Instanciando-AdoAGBD]
+- Ó si ya desarrollaste tu mapeador podes seguir con [[Instanciando AdoAGBD|Instanciando-AdoAGBD]]
