@@ -22,4 +22,7 @@ namespace Supermercado.Core.Ado
 }
 ```
 
-<p align="right">[[>> Agregando la dependencia en tu proyecto|Agregando-la-dependencia-en-tu-proyecto]]</p>
+
+***
+
+- Con tu interfaz creada, podes seguir con: [[Agregando la dependencia en tu proyecto|Agregando-la-dependencia-en-tu-proyecto]]
