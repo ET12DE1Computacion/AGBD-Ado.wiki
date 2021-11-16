@@ -2,7 +2,7 @@
 
 Antes de comenzar a referenciar la Biblioteca con el proyecto, tenemos que exponer en nuestro **Modelo de Clases** una Interfaz para la persistencia de nuestro modelo (con esto ganamos desacoplar el acceso a datos de nuestro modelo).
 
-Basándonos en el modelo de estudio del Supermercado, deberíamos tener la siguiente interfaz
+Basándonos en el modelo de estudio del Supermercado, deberíamos tener la siguiente interfaz en la biblioteca de nuestro Modelo de Clases (_Proyecto.Core_).
 
 ```csharp
 using System.Collections.Generic;
