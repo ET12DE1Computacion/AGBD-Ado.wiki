@@ -43,7 +43,7 @@ using System;
 using System.Data;
 using System.Collections.Generic;
 
-namespace AGBD.Test
+namespace Supermercado.AdoMySQL.Mapeadores
 {
     public class MapRubro: Mapeador<Rubro>
     {
