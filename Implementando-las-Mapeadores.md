@@ -151,6 +151,33 @@ Este método `AltaRubro(Rubro rubro)` simplemente es un _pasamanos_ para invocar
 - `PostAltaRubro`: es el nombre del método que recibe como parámetro a `T` (`Rubro`). Su objetivo es obtener el valor del parámetro con dirección `OUT` del SP y asignarlo a la propiedad correspondiente de nuestra clase. Esto lo hacemos porque es el SGBD el encargado de asignar valores a este tipo de atributos (propiedades en nuestro modelo de objetos). Si el SP que vamos a consumir no tiene parámetros `OUT`, simplemente no pasamos métodos de _post ejecución_.
 - `rubro`: objeto del tipo `Rubro` que vamos a dar de alta.
 
+### BuilderParametro
+
+Dentro del namespace `et12.edu.ar.AGBD.Mapeadores` hay una clase cuya finalidad es ayudar a creación y configuración de los parámetros de los SP. Cada mapeador tiene su propio `BuilderParametro` (pero esta _escondido_ en la clase padre `Mapeador<T>` para sacarles una preocupación). Vamos a ver un ejemplo de utilización.
+
+```csharp
+public void ConfigurarAltaRubro(Rubro rubro)
+{
+    SetComandoSP("altaRubro");
+
+    BP.CrearParametroSalida("unIdRubro")
+        .SetTipo(MySql.Data.MySqlClient.MySqlDbType.UByte)
+        .AgregarParametro();
+
+    BP.CrearParametro("unRubro")
+        .SetTipoVarchar(45)
+        .SetValor(rubro.Nombre)
+        .AgregarParametro();
+}
+```
+
+Sobre `BuilderParametro`:
+- La instancia que tiene cada clase se llama `BP`.
+- Se instancia en el constructor de `Mapeador<T>`, por eso es importante que en el constructor de nuestro mapeador, invocar al del padre con `:base(ado)` como vimos más arriba.
+- Usa un diseño de _Encadenamiento de Métodos_ para ganar expresividad.
+- Después de configurar el parámetro, es importante importante correr el método `AgregarParametro()`.
+- Más información de [[BuilderParametro|BuilderParametro]].
+
 ***
 
 - Podes repasar como [[Agregar la dependencia en tu proyecto|Agregando-la-dependencia-en-tu-proyecto]].
