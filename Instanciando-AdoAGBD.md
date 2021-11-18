@@ -59,7 +59,7 @@ Vemos que estamos usando la clase estática `FactoryAdoAGBD` con el método `Get
 - `"appSettings.json"`: nombre del archivo json que tiene que estar en la misma carpeta
 - `"test"`: nombre del nodo json donde vamos a buscar la conexión.
 
-Nuestro archivo json (appSettings.json) debería lucir así:
+Nuestro archivo json (`appSettings.json`) debería lucir así:
 
 ```json
 {
@@ -68,3 +68,15 @@ Nuestro archivo json (appSettings.json) debería lucir así:
   }
 }
 ```
+
+**Es muy importante** que dentro del archivo `.csproj` del proyecto que contiene este `appSettings.json` agregues:
+
+```xml
+  <ItemGroup>
+    <None Update="appSettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+```
+
+Esto indica que cuando compiles tu solución, haga una copia del archivo json y lo agregue junto con tu archivo ejecutable de salida.
