@@ -49,7 +49,7 @@ namespace Supermercado.AdoMySQL
 
 ## Instanciando tu ADO
 
-Desde donde instanciemos nuestro Ado deberiamos tener una instancia del tipo:
+Desde donde instanciemos nuestro Ado (aplicación de consola, winforms, proyecto MVC, etc) deberíamos tener una instancia del tipo:
 
 ```csharp
 var adoAGBD = FactoryAdoAGBD.GetAdoMySQL("appSettings.json", "test");
