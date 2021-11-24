@@ -57,8 +57,10 @@ namespace Supermercado.AdoMySQL.Mapeadores
                 Id = Convert.ToByte(fila["idRubro"]),
                 Nombre = fila["rubro"].ToString()
             };
+
         public void AltaRubro(Rubro rubro)
             => EjecutarComandoCon("altaRubro", ConfigurarAltaRubro, PostAltaRubro, rubro);
+
         public void ConfigurarAltaRubro(Rubro rubro)
         {
             SetComandoSP("altaRubro");
@@ -77,6 +79,18 @@ namespace Supermercado.AdoMySQL.Mapeadores
         {
             var paramIdRubro = GetParametro("unIdRubro");
             rubro.Id = Convert.ToByte(paramIdRubro.Value);
+        }
+
+        public Rubro RubroPorId(byte id)
+        {
+            SetComandoSP("RubroPorId");
+
+            BP.CrearParametro("unIdRubro")
+              .SetTipo(MySql.Data.MySqlClient.MySqlDbType.Byte)
+              .SetValor(id)
+              .AgregarParametro();
+
+            return ElementoDesdeSP();
         }
 
         public List<Rubro> ObtenerRubros() => ColeccionDesdeTabla();
@@ -151,6 +165,24 @@ Este método `AltaRubro(Rubro rubro)` simplemente es un _pasamanos_ para invocar
 - `PostAltaRubro`: es el nombre del método que recibe como parámetro a `T` (`Rubro`). Su objetivo es obtener el valor del parámetro con dirección `OUT` del SP y asignarlo a la propiedad correspondiente de nuestra clase. Esto lo hacemos porque es el SGBD el encargado de asignar valores a este tipo de atributos (propiedades en nuestro modelo de objetos). Si el SP que vamos a consumir no tiene parámetros `OUT`, simplemente no pasamos métodos de _post ejecución_.
 - `rubro`: objeto del tipo `Rubro` que vamos a dar de alta.
 
+### RubroPorId
+
+```csharp
+public Rubro RubroPorId(byte id)
+{
+    SetComandoSP("RubroPorId");
+
+    BP.CrearParametro("unIdRubro")
+        .SetTipo(MySql.Data.MySqlClient.MySqlDbType.Byte)
+        .SetValor(id)
+        .AgregarParametro();
+
+    return ElementoDesdeSP();
+}
+```
+
+Este método devuelve **UNA** instancia de `Rubro` en base a un idRubro (lo que seria su _PK_ en la BD). Es importante ver que configuramos el Comando y al final invocamos al método `ElementoDesdeSP()` que se encarga de usar el Comando configurado para lo que necesitamos devolver; este método lo vamos a usar más tarde.
+
 ### BuilderParametro
 
 Dentro del namespace `et12.edu.ar.AGBD.Mapeadores` hay una clase cuya finalidad es ayudar a creación y configuración de los parámetros de los SP. Cada mapeador tiene su propio `BuilderParametro` (pero esta _escondido_ en la clase padre `Mapeador<T>` para sacarles una preocupación). Vamos a ver un ejemplo de utilización.
@@ -177,6 +209,110 @@ Sobre `BuilderParametro`:
 - Usa un diseño de _Encadenamiento de Métodos_ para ganar expresividad.
 - Después de configurar el parámetro, es importante importante correr el método `AgregarParametro()`.
 - Más información de [[BuilderParametro|BuilderParametro]].
+
+### ¿Qué pasa cuando tenemos un objeto conformado por otro?
+
+Nos puede pasar que nos toque instanciar un objeto compuesto/agregado/asociado por otro, por ejemplo un Producto esta agregado de un Rubro (varios productos pueden relacionarse con el mismo Rubro). Acá tenemos la clase producto
+
+```csharp
+namespace Supermercado.Core
+{
+    public class Producto
+    {
+        public short Id { get; set; }
+        public Rubro Rubro { get; set; }
+        public string Nombre { get; set; }
+        public decimal PrecioUnitario { get; set; }
+        public ushort Cantidad { get; set; }
+        public override string ToString()
+            => $"{Nombre} - {Rubro.Nombre} - Cantidad: {Cantidad} - ${PrecioUnitario:0.00}c/u";
+    }
+}
+```
+
+Nos vamos a encontrar con la situación que al momento de preparar el mapeador y vamos a tener el campo de una fila pero necesitamos un objeto complejo ¿entonces qué hacemos?. _"Para un objeto compuesto por otro, un mapeador compuesto por otro"._
+
+```csharp
+using et12.edu.ar.AGBD.Ado;
+using et12.edu.ar.AGBD.Mapeadores;
+using System;
+using System.Collections.Generic;
+using System.Data;
+
+namespace Supermercado.AdoMySQL.Mapeadores
+{
+    public class MapProducto : Mapeador<Producto>
+    {
+        public MapRubro MapRubro { get; set; }
+        public MapProducto(AdoAGBD ado) : base(ado) => Tabla = "Producto";
+        public MapProducto(MapRubro mapRubro) : this(mapRubro.AdoAGBD)
+            => MapRubro = mapRubro;
+        public override Producto ObjetoDesdeFila(DataRow fila) => new Producto()
+        {
+            Nombre = fila["nombre"].ToString(),
+            Cantidad = Convert.ToUInt16(fila["cantidad"]),
+            PrecioUnitario = Convert.ToDecimal(fila["precioUnitario"]),
+            Rubro = MapRubro.RubroPorId(Convert.ToByte(fila["idRubro"])),
+            Id = Convert.ToInt16(fila["idProducto"])
+        };
+
+        public List<Producto> ObtenerProductos() => ColeccionDesdeTabla();
+        public List<Producto> ObtenerProductos(Rubro rubro)
+        {
+            SetComandoSP("ProductosPorRubro");
+
+            BP.CrearParametro("unIdRubro")
+              .SetTipo(MySql.Data.MySqlClient.MySqlDbType.UByte)
+              .SetValor(rubro.Id)
+              .AgregarParametro();
+
+            return ColeccionDesdeSP();
+        }
+
+        public void AltaProducto(Producto producto)
+        {
+            EjecutarComandoCon("altaProducto", ConfigurarAltaProducto, PostAltaProducto, producto);
+        }
+
+        private void ConfigurarAltaProducto(Producto producto)
+        {
+            SetComandoSP("altaProducto");
+
+            BP.CrearParametroSalida("unIdProducto")
+              .SetTipo(MySql.Data.MySqlClient.MySqlDbType.Int16)
+              .AgregarParametro();
+
+            BP.CrearParametro("unIdRubro")
+              .SetTipo(MySql.Data.MySqlClient.MySqlDbType.UByte)
+              .SetValor(producto.Rubro.Id)
+              .AgregarParametro();
+
+            BP.CrearParametro("unNombre")
+              .SetTipoVarchar(45)
+              .SetValor(producto.Nombre)
+              .AgregarParametro();
+
+            BP.CrearParametro("unPrecioUnitario")
+              .SetTipoDecimal(7, 2)
+              .SetValor(producto.PrecioUnitario)
+              .AgregarParametro();
+
+            BP.CrearParametro("unaCantidad")
+              .SetTipo(MySql.Data.MySqlClient.MySqlDbType.UInt16)
+              .SetValor(producto.Cantidad)
+              .AgregarParametro();
+        }
+        private void PostAltaProducto(Producto producto)
+            => producto.Id = Convert.ToInt16(GetParametro("unIdProducto").Value);
+    }
+}
+
+```
+
+**Vemos 2 cosas importantes:**
+
+1. Que dentro del mapeador de producto, tenemos una referencia a un mapeador de rubro `public MapRubro MapRubro { get; set; }`. Le asignamos un valor en un constructor.
+1. Que el principal aprovechamiento de tener los mapeadores compuestos, es al momento de instanciar un producto de una fila con `Rubro = MapRubro.RubroPorId(Convert.ToByte(fila["idRubro"]))`. Y si, usamos el método `RubroPorId` de `MapeadorRubro` que vimos anteriormente arriba 😮.
 
 ***
 
