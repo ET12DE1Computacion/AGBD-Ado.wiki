@@ -17,7 +17,7 @@ Donde dice _Proyecto_ no te olvides de colocar el nombre de tu proyecto (se supo
 Ya con nuestro proyecto _Proyecto.AdoMySQL_ creado, nos posicionamos con la terminal dentro de él y tipeamos:
 
 ```bash
-dotnet add package et12.edu.ar.AGBD-Ado --version 0.10.0-aplha
+dotnet add package et12.edu.ar.AGBD-Ado --version 1.0.0
 ```
 
 ## 3) Agregar Referencia entre proyectos
