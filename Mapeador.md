@@ -28,4 +28,6 @@ Clase que contiene la lógica para convertir filas (`DataRow`) a instancias del 
 - `abstract T ObjetoDesdeFila(DataRow fila)`: Método abstracto que en base a una fila, devuelve una instancia de T. Debe ser implementando por el alumno.
 - `List<T> ColeccionDesdeTabla(DataTable tabla)`: Método que en base a T y a la definición del método `T ObjetoDesdeFila(DataRow fila)`, mapea la tabla a una colección. Recibe como parámetro la tabla con las filas de la entidad T.
 - `List<T> ColeccionDesdeTabla()`: Método para traer una tabla en base al nombre de la misma.
+- `List<T> ColeccionDesdeSP()`:  Método para traer una colección en base a un SP. Es importante haber configurado el Comando previamente y saber que para la conversión, el método usa `ObjetoDesdeFila`.
+- `T ElementoDesdeSP()`: Método para traer un elemento `T` en base a un SP. Es importante haber configurado el Comando previamente y saber que para la conversión, el método usa `ObjetoDesdeFila`.
 - `MySqlParameter GetParametro(string nombre)`: Método para obtener un parámetro del mapeador en base a su nombre.
