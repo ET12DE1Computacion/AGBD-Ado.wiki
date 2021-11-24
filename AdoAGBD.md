@@ -15,7 +15,7 @@ Clase que contiene la lógica necesaria para la conexión con el **Sistema de Ge
 
 ## Métodos
 
-* `EjecutarComando(MySqlCommand comando)`: Abre la conexión, ejecuta el comando pasado como parámetro y cierra la conexión.
+* `void EjecutarComando(MySqlCommand comando)`: Abre la conexión, ejecuta el comando pasado como parámetro y cierra la conexión.
 * `void EjecutarComando()`: Abre la conexión, ejecuta el comando de la clase y cierra la conexión.
 * `DataTable TablaDesdeSP(string)`: Método que en base al nombre de un SP, devuelve la Tabla que trae el SP.
 * `List<T> ColeccionDesdeSP<T> (string, Mapeador<T>)`: Método genérico que en base al nombre de un SP y Mapeador, devuelve una colección del tipo del mapeador.
