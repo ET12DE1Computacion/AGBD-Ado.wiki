@@ -80,3 +80,31 @@ Nuestro archivo json (`appSettings.json`) debería lucir así:
 ```
 
 Esto indica que cuando compiles tu solución, haga una copia del archivo json y lo agregue junto con tu archivo ejecutable de salida.
+
+## Si estas trabajando Inyección de Dependencias en un proyecto MVC
+
+Recordá que podes también usar esta implementación en tu proyecto de MVC con `C#` en el archivo `Program.cs`
+
+
+```csharp
+  using et12.edu.ar.AGBD;
+
+  // ...
+
+  builder.Services.AddSingleton<AdoAGBD>(sadoet12 => FactoryAdoAGBD.GetAdoMySQL("appSettings.json", "test"));
+  builder.Services.AddTransient<IAdo, TuClaseAdo>();
+  // Todo lo de arriba, importante ponerlo antes de la linea que esta debajo
+  var app = builder.Build();
+```
+
+Después de agregar las lineas de arriba, vas a poder usar en tus controladores a `TuClaseAdo` por medio de la interfaz `IAdo`:
+
+```csharp
+  public class EntidadController : Controller
+  {
+    private readonly IAdo _ado;
+
+    public EntidadController (IAdo ado) => _ado = ado;
+    /// ... métodos de tu controlador
+  }
+```
