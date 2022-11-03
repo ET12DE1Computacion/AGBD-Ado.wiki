@@ -17,7 +17,7 @@ Donde dice _Proyecto_ no te olvides de colocar el nombre de tu proyecto (se supo
 Ya con nuestro proyecto _Proyecto.AdoMySQL_ creado, nos posicionamos con la terminal dentro de él y tipeamos:
 
 ```bash
-dotnet add package et12.edu.ar.AGBD-Ado --version 1.0.0
+dotnet add package et12.edu.ar.AGBD-Ado
 ```
 
 ## 3) Agregar Referencia entre proyectos
@@ -28,7 +28,7 @@ Bien, ahora para poder persistir las clases de nuestro Modelo de Clases en nuest
 dotnet add Supermercado.AdoMySQL\Supermercado.AdoMySQL.csproj reference Supermercado.Core\Supermercado.Core.csproj
 ```
 
-Y listo, ya tenes tu proyecto configurado y con referencia hacia el package de la cátedra.
+Y listo, ya tenes tu proyecto configurado y con referencia hacia el _package_ de la cátedra.
 
 ***
 - Podes repasar como [[Preparar tu proyecto con interfaz|Preparando-tu-proyecto-con-interfaz-en-tu-modelo]].
